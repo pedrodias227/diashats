@@ -16,6 +16,28 @@ if (menuToggle && primaryNav) {
             primaryNav.classList.remove("is-open");
         }
     });
+
+    document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && menuToggle.getAttribute("aria-expanded") === "true") {
+            menuToggle.setAttribute("aria-expanded", "false");
+            menuToggle.setAttribute("aria-label", "Abrir menu");
+            primaryNav.classList.remove("is-open");
+            menuToggle.focus();
+        }
+    });
+
+    document.addEventListener("click", (event) => {
+        if (
+            menuToggle.getAttribute("aria-expanded") === "true" &&
+            event.target instanceof Node &&
+            !primaryNav.contains(event.target) &&
+            !menuToggle.contains(event.target)
+        ) {
+            menuToggle.setAttribute("aria-expanded", "false");
+            menuToggle.setAttribute("aria-label", "Abrir menu");
+            primaryNav.classList.remove("is-open");
+        }
+    });
 }
 
 const year = document.querySelector("#current-year");
